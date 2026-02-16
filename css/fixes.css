@@ -1,0 +1,109 @@
+/* ==========================================
+   NEXUS - CORRECTIONS LAYOUT
+   Fichier de corrections pour la page statistiques
+   ========================================== */
+
+/* Assurer que le main container a le bon positionnement */
+.nexus-main {
+    position: relative;
+    z-index: 10;
+    padding: 100px 40px 60px;
+}
+
+/* Corriger le positionnement du HUD */
+.nexus-hud {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 32px !important;
+}
+
+/* Corriger le positionnement des métriques */
+.metric-grid {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 32px !important;
+    clear: both;
+}
+
+/* Assurer que stats-grid est bien positionné */
+.stats-grid {
+    position: relative;
+    z-index: 10;
+    margin-top: 0;
+    margin-bottom: 32px;
+}
+
+/* S'assurer que les panels ne débordent pas */
+.stat-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Corriger le canvas neural */
+.neural-canvas {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+#neuralCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsive fixes */
+@media (max-width: 992px) {
+    .metric-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nexus-main {
+        padding: 80px 20px 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metric-item {
+        padding: 16px;
+    }
+    
+    .metric-value {
+        font-size: 32px;
+    }
+}
+
+/* Assurer que les éléments ne se superposent pas */
+.nexus-main > * {
+    position: relative;
+}
+
+/* Forcer l'ordre des éléments */
+.nexus-hud {
+    order: 1;
+}
+
+.metric-grid {
+    order: 2;
+}
+
+.stats-grid {
+    order: 3;
+}
+
+/* Si flex est utilisé dans nexus-main */
+.nexus-main {
+    display: block;
+}
